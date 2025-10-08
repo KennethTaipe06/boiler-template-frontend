@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: var(--color-primary);
+    --color-secondary: var(--color-secondary);
+
+    --font-sans: Gravity, system-ui, sans-serif;
+    --font-serif: Garamond, serif;
+}
+

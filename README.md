@@ -1,135 +1,98 @@
-# Turborepo starter
+# Boiler Template Frontend (Turborepo)
 
-This Turborepo starter is maintained by the Turborepo core team.
+Version: v0.1.0
 
-## Using this example
+This repository is a frontend monorepo starter built with Turborepo. It contains a web app and a mobile app plus shared packages and configuration used across the workspace. The goal is to provide a simple, well-structured starting point for modern TypeScript React projects (web + mobile).
 
-Run the following command:
+## Technologies
 
-```sh
-npx create-turbo@latest
+- Turborepo (monorepo tooling) — version specified in root devDependencies: 2.5.8
+- pnpm workspace (package manager) — package manager pinned in root: pnpm@10.18.0
+- Node.js — engine requirement: >=18
+- TypeScript — root devDependency: 5.9.2
+- Prettier — root devDependency: 3.6.2
+- ESLint — shared configuration in `packages/eslint-config`
+- React (web & mobile)
+- Vite (used by the `web` app)
+- Expo / React Native (mobile app; Metro config present)
+
+Where exact package versions are not listed above they are defined inside each package/app `package.json` in the workspace.
+
+## What is included
+
+- apps/web — a Vite-powered React web application
+- apps/mobile — a React Native / Expo mobile application
+- packages/ui — a small shared UI library (fonts, images, basic components)
+- packages/eslint-config — ESLint configuration used across the monorepo
+- packages/typescript-config — shareable TypeScript `tsconfig` presets
+
+Each package and app is TypeScript-first and intended to be used together in this monorepo layout.
+
+## Quick start
+
+Prerequisites:
+- Node.js >= 18
+- pnpm (the repo is configured to use pnpm; tested with pnpm@10.18.0)
+
+From the repository root:
+
+```powershell
+pnpm install
+pnpm dev
 ```
 
-## What's inside?
+Notes:
+- `pnpm dev` runs `turbo run dev` as defined in the root `package.json`. This will start all dev servers configured by the apps that expose a `dev` task.
+- To run a single app locally, use Turbo filters. Examples:
 
-This Turborepo includes the following packages/apps:
-
-### Apps and Packages
-
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
-```
-
-You can build a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
-
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
-
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
+```powershell
 pnpm exec turbo dev --filter=web
+pnpm exec turbo dev --filter=mobile
 ```
 
-### Remote Caching
+## Useful scripts (root)
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+- `pnpm dev` -> runs `turbo run dev` (development, persistent)
+- `pnpm build` -> runs `turbo run build` (build all apps/packages)
+- `pnpm lint` -> runs `turbo run lint` (lint across workspace)
+- `pnpm format` -> runs Prettier across the workspace
+- `pnpm run check-types` -> runs `turbo run check-types`
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
+## Repository structure (high level)
 
 ```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
+.
+├─ apps/
+│  ├─ web/        # Vite web app
+│  └─ mobile/     # Expo / React Native app
+├─ packages/
+│  ├─ ui/         # shared UI primitives and assets
+│  ├─ eslint-config/
+│  └─ typescript-config/
+├─ turbo.json
+└─ package.json
 ```
 
-## Useful Links
+## Contributing
 
-Learn more about the power of Turborepo:
+This repository is intended as a starter template. If you make improvements or discover issues, please open a PR with a focused change. Keep components small, add tests where appropriate, and follow the shared ESLint/Prettier rules.
 
-- [Tasks](https://turborepo.com/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.com/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.com/docs/reference/configuration)
-- [CLI Usage](https://turborepo.com/docs/reference/command-line-reference)
+## Notes and assumptions
+
+- I set the project version field above to `v0.1.0` as a sensible default. If you prefer a different semantic version, update the `Version:` line or add a `version` field to `package.json`.
+- The README lists main technologies and the versions that are explicitly present in the root `package.json` and workspace config. App-specific versions (for example Vite, React, Expo) are defined inside the corresponding `package.json` files in each app and package.
+
+## Links
+
+- Turborepo: https://turborepo.com
+- pnpm: https://pnpm.io
+- TypeScript: https://www.typescriptlang.org
+
+---
+
+If you want, I can also:
+
+- add a `version` field to the root `package.json` and keep the README in sync, or
+- insert per-app quick start commands and port information for `web` and `mobile`.
+
+Tell me which of those you prefer and I will update the repo accordingly.

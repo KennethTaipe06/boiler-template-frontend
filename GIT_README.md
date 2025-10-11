@@ -1,44 +1,52 @@
 # Git Guidelines & Commit Conventions
 
-This file documents recommended Git workflows, branching rules, and commit message conventions for this Turborepo frontend starter. It is intended to help contributors make consistent, reviewable changes.
+![conventional-commits](https://img.shields.io/badge/commit-convention-conventional--commits-yellow) ![branching](https://img.shields.io/badge/branching-main--protected-blue)
 
-## Versioning / Releases
+This document describes a compact, practical Git workflow for this Turborepo frontend starter. It focuses on branch naming, PR expectations, and the Conventional Commits format.
 
-- This repository does not currently use a formal release automation workflow. For library or template releases, create a release tag using semantic versioning (for example `v1.2.0`).
+## Table of contents
+
+- [Branching rules](#branching-rules)
+- [Pull request process](#pull-request-process)
+- [Conventional Commits (quick)](#conventional-commits-quick)
+- [Examples](#examples)
+- [Useful git commands](#useful-git-commands)
+- [Commit hooks (recommended)](#commit-hooks-recommended)
+- [Notes](#notes)
 
 ## Branching rules
 
-Use a simple branching strategy that keeps `main` stable and deployable.
+Keep `main` stable and deployable.
 
-- `main` — protected. Only merge fully reviewed and approved PRs.
-- Feature branches — create from `main` and name them using this pattern:
-  - `feat/<short-description>` for new features
-  - `fix/<short-description>` for bug fixes
-  - `chore/<short-description>` for maintenance, dependency bumps, or tooling changes
-  - `docs/<short-description>` for documentation-only changes
-  - `refactor/<short-description>` for code refactors without behavior changes
+- `main` — protected; merge only reviewed PRs.
+- Feature branches: create from `main` using the pattern `type/scope-short-description` or `type/short-description`.
+
+Common types:
+
+- `feat` — new features
+- `fix` — bug fixes
+- `chore` — tooling, deps, small maintenance
+- `docs` — documentation changes
+- `refactor` — code rework without behaviour changes
 
 Examples:
-- `feat/add-turbo-cache-config`
-- `fix/web-login-button-style`
 
-Keep feature branches small and focused. Open a Pull Request as soon as the change is reviewable.
+- `feat/web-add-hero`
+- `fix/mobile-font-order`
 
-## Pull Request process
+Keep branches small and focused. Open a PR early when your change is reviewable.
 
-- Open a PR from your feature branch into `main`.
-- Include a short description of what the change does and why.
-- Link any relevant issues.
-- Ensure automated checks pass (lint, type checks). If the repo is configured with CI, wait for status checks to succeed.
-- Request at least one reviewer and address review comments before merging.
+## Pull request process
 
-When ready, prefer merging with a Squash-and-Merge strategy to keep `main` history tidy.
+1. Open a PR from your feature branch into `main`.
+2. Provide a short description and link related issues.
+3. Ensure type checks and lint pass locally or in CI.
+4. Request reviewers and address feedback.
+5. Merge using **Squash and merge** to keep `main` tidy.
 
-## Commit message convention (Conventional Commits)
+## Conventional Commits (quick)
 
-This repository follows the Conventional Commits specification (https://www.conventionalcommits.org/). Using this format makes changelogs and release automation easier.
-
-Format:
+Use the Conventional Commits format to make history readable and to enable automated changelogs:
 
 ```
 <type>(<scope>): <short summary>
@@ -48,11 +56,15 @@ Format:
 <optional footer(s)>
 ```
 
-- type — one of: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `build`, `ci`, `revert`
-- scope — optional, usually the package or area affected (for example `web`, `mobile`, `ui`, `eslint-config`)
-- short summary — imperative, max ~72 characters
+Allowed `type` values: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `build`, `ci`, `revert`.
 
-Examples:
+`scope` is optional and typically the package or app name (for example `web`, `mobile`, `ui`). Keep the summary imperative and under ~72 characters.
+
+### When to add FOOTERS
+
+- Use `BREAKING CHANGE:` in the footer if the change is incompatible with previous versions.
+
+## Examples
 
 ```
 feat(web): add hero component and responsive styles
@@ -65,7 +77,7 @@ BREAKING CHANGE: hero props changed (title -> heading)
 ```
 fix(mobile): correct font loading order on Android
 
-Fonts were loading after the first render causing layout shift.
+Fixes layout shift caused by late font loading on first render.
 ```
 
 ```
@@ -74,7 +86,7 @@ chore(ui): bump Gravity font package to v1.2.0
 
 ## Useful git commands
 
-Clone and setup:
+Clone and start a feature branch:
 
 ```powershell
 git clone <repo-url>
@@ -94,21 +106,14 @@ git push -u origin feat/your-feature
 # open PR
 ```
 
-Rebasing a feature branch to keep it up to date:
+Rebase a feature branch on top of `main`:
 
 ```powershell
-git checkout feat/your-feature
 git fetch origin
+git checkout feat/your-feature
 git rebase origin/main
-# resolve conflicts if any, then
+# resolve conflicts if any
 git push --force-with-lease
-```
-
-Squash merge locally before pushing if you prefer:
-
-```powershell
-# squash the last N commits into one
-git rebase -i HEAD~N
 ```
 
 Undo local changes (careful):
@@ -119,14 +124,23 @@ git restore --staged <file>
 git reset --hard HEAD
 ```
 
-## Commit linting and hooks (recommended)
+## Commit hooks (recommended)
 
-It is recommended to enable commit message linting and pre-commit hooks (Husky + commitlint + lint-staged) in the future to enforce Conventional Commits and run linters/tests before commits. If you'd like, I can add a basic setup.
+Consider adding `husky` + `commitlint` + `lint-staged` to automatically:
+
+- validate commit messages against Conventional Commits
+- run linters and tests before commits
+
+I can add a basic configuration for these tools if you want.
 
 ## Notes
 
-- The repository includes a PDF with branch rules (if present in the project root). Use it as the source of truth for organization-specific rules if those differ.
-- If your organization enforces different branch names or protected branch settings, adapt the rules here accordingly.
+- If your organization provides its own branch naming rules (see the attached PDF or internal docs), follow those rules.
+- Prefer simple, reviewable changes. Break large work into smaller PRs.
+
+---
+
+If you'd like, I can implement the hooks (`husky` + `commitlint` + `lint-staged`) and add a small contributor checklist to the PR template. Tell me which and I'll add it.
 
 ---
 

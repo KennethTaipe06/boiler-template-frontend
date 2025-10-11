@@ -1,5 +1,127 @@
 # Boiler Template Frontend (Turborepo)
 
+![monorepo](https://img.shields.io/badge/monorepo-turborepo-blue) ![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen) ![pnpm](https://img.shields.io/badge/pnpm-10.18.0-orange)
+
+Version: **v0.1.0**
+
+A lightweight frontend monorepo starter focused on TypeScript, React (web + mobile), and fast developer workflows using Turborepo.
+
+---
+
+## Table of contents
+
+- [Technologies](#technologies)
+- [Included packages & apps](#included-packages--apps)
+- [Quick start](#quick-start)
+- [Scripts (root)](#scripts-root)
+- [Repo layout](#repo-layout)
+- [Contributing](#contributing)
+- [Notes](#notes)
+- [Links](#links)
+
+---
+
+## Technologies
+
+| Tool | Version / Note |
+|---|---:|
+| Turborepo | root devDependencies: 2.5.8 |
+| pnpm | repo configured for pnpm (pnpm@10.18.0) |
+| Node.js | >= 18 |
+| TypeScript | root devDependency: 5.9.2 |
+| Prettier | root devDependency: 3.6.2 |
+| ESLint | shared config in `packages/eslint-config` |
+| React | web & mobile |
+| Vite | `apps/web` |
+| Expo / React Native | `apps/mobile` (Metro config present) |
+
+> App-specific dependency versions (React, Vite, Expo, etc.) live in each app or package `package.json`.
+
+## Included packages & apps
+
+- **apps/web** — Vite-powered React web application
+- **apps/mobile** — Expo / React Native mobile application
+- **packages/ui** — shared UI primitives (fonts, images, small components)
+- **packages/eslint-config** — ESLint rules used across the monorepo
+- **packages/typescript-config** — shared TypeScript `tsconfig` presets
+
+## Quick start
+
+Prerequisites:
+
+- Node.js >= 18
+- pnpm (recommended)
+
+Run locally from repo root:
+
+```powershell
+pnpm install
+pnpm dev
+```
+
+Run a single app with Turbo filters:
+
+```powershell
+pnpm exec turbo dev --filter=web
+pnpm exec turbo dev --filter=mobile
+```
+
+## Scripts (root)
+
+| Command | Description |
+|---|---|
+| `pnpm dev` | `turbo run dev` — start development servers (persistent) |
+| `pnpm build` | `turbo run build` — build apps/packages |
+| `pnpm lint` | `turbo run lint` — lint workspace |
+| `pnpm format` | Prettier formatting across workspace |
+| `pnpm run check-types` | `turbo run check-types` — type checks |
+
+## Repo layout
+
+```
+.
+├─ apps/
+│  ├─ web/        # Vite web app
+│  └─ mobile/     # Expo / React Native app
+├─ packages/
+│  ├─ ui/         # shared UI primitives and assets
+│  ├─ eslint-config/
+│  └─ typescript-config/
+├─ turbo.json
+└─ package.json
+```
+
+## Contributing
+
+This repository is a starter template. Keep changes focused, add tests for new logic, and follow the shared ESLint and Prettier rules.
+
+If you contribute:
+
+- Create a branch from `main` using a descriptive name (for example `feat/xxx`, `fix/yyy`).
+- Open a Pull Request and target `main`.
+- Ensure lint and type checks pass before merging.
+
+## Notes
+
+- The README uses **v0.1.0** as a default project version. Add a `version` field to `package.json` if you want it managed there.
+- For stricter commit guidance and enforcement, consider adding `commitlint` and `husky` (I can add them for you).
+
+## Links
+
+- [Turborepo](https://turborepo.com)
+- [pnpm](https://pnpm.io)
+- [TypeScript](https://www.typescriptlang.org)
+
+---
+
+If you'd like, I can:
+
+- add badges for CI, coverage, or code scanning if you use them, or
+- wire `commitlint` + `husky` + `lint-staged` to enforce Conventional Commits and pre-commit checks.
+
+Tell me which option you prefer and I'll implement it.
+# Boiler Template Frontend (Turborepo)
+
 Version: v0.1.0
 
 This repository is a frontend monorepo starter built with Turborepo. It contains a web app and a mobile app plus shared packages and configuration used across the workspace. The goal is to provide a simple, well-structured starting point for modern TypeScript React projects (web + mobile).
